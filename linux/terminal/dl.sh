@@ -8,6 +8,18 @@ dl() {
         v)
             format="360p"
             ;;
+        2k)
+            format="1440p"
+            ;;
+        4k)
+            format="2160p"
+            ;;
+        8k)
+            format="4320p"
+            ;;
+        16k)
+            format="8640p"
+            ;;
         a)
             format="128k"
             ;;
@@ -16,7 +28,7 @@ dl() {
     if [ -z "$format" ] || [ -z "$url" ]; then
         echo "Usage: dl [format] [URL or search]"
         echo
-        echo "Video: v _p 240p 360p 480p 720p 1080p 1440p"
+        echo "Video: v _p 240p 360p 480p 720p 1080p 2k 4k 8k 16k"
         echo "Audio: a _k 64k 128k 256k"
         return 1
     fi
@@ -87,7 +99,7 @@ dl() {
         *)
             echo "Invalid format: $format"
             echo
-            echo "Video: v _p 240p 360p 480p 720p 1080p 1440p"
+            echo "Video: v _p 240p 360p 480p 720p 1080p 2k 4k 8k 16k"
             echo "Audio: a _k 64k 128k 256k"
             return 1
             ;;
