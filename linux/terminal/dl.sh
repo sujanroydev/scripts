@@ -1,6 +1,8 @@
 dl() {
     if [ "$1" = "-U" ]; then
-        yt-dlp -U || return $?
+        if ! yt-dlp -U; then
+            echo "Warning: yt-dlp update failed. Continuing with dl script update."
+        fi
         curl -fL https://raw.githubusercontent.com/sujanroydev/scripts/main/linux/terminal/dl.sh -o "$HOME/.scripts/dl.sh" || return $?
         source "$HOME/.scripts/dl.sh" || return $?
         echo "yt-dlp and dl script updated."

@@ -13,7 +13,7 @@ function dl {
     if ($Format -eq "-U") {
         yt-dlp -U
         if ($LASTEXITCODE -ne 0) {
-            return $LASTEXITCODE
+            Write-Host "Warning: yt-dlp update failed. Continuing with dl script update."
         }
 
         Invoke-WebRequest `
