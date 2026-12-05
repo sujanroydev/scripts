@@ -190,21 +190,13 @@ Now `dl` will be available whenever you open PowerShell.
 
 ## Update
 
-Download the latest version of the script:
+Update `yt-dlp` and download the latest version of the script:
 
 ```powershell
-Invoke-WebRequest `
-    -Uri "https://raw.githubusercontent.com/sujanroydev/scripts/main/windows/powershell/dl.ps1" `
-    -OutFile "$HOME\scripts\dl.ps1"
+dl -U
 ```
 
-Reload it:
-
-```powershell
-. "$HOME\scripts\dl.ps1"
-```
-
-Update `yt-dlp`:
+The script reloads itself after updating. To update `yt-dlp` separately:
 
 ```powershell
 winget upgrade yt-dlp

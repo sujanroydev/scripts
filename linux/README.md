@@ -167,10 +167,7 @@ sudo dnf upgrade yt-dlp ffmpeg
 To update the `dl` script:
 
 ```bash
-curl -L https://raw.githubusercontent.com/sujanroydev/scripts/main/linux/dl.sh \
-    -o ~/.scripts/dl.sh
-
-source ~/.scripts/dl.sh
+dl -U
 ```
 
 ## Quick Setup
@@ -182,7 +179,7 @@ sudo dnf install -y yt-dlp ffmpeg curl
 
 mkdir -p ~/.scripts
 
-curl -L https://raw.githubusercontent.com/sujanroydev/scripts/main/linux/dl.sh \
+curl -L https://raw.githubusercontent.com/sujanroydev/scripts/main/linux/terminal/dl.sh \
     -o ~/.scripts/dl.sh
 
 echo '[ -f "$HOME/.scripts/dl.sh" ] && source "$HOME/.scripts/dl.sh"' >> ~/.bashrc

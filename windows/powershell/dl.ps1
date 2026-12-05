@@ -10,6 +10,21 @@ function dl {
         [string]$Dir = "Downloads"
     )
 
+    if ($Format -eq "-U") {
+        yt-dlp -U
+        if ($LASTEXITCODE -ne 0) {
+            return $LASTEXITCODE
+        }
+
+        Invoke-WebRequest `
+            -Uri "https://raw.githubusercontent.com/sujanroydev/scripts/main/windows/powershell/dl.ps1" `
+            -OutFile "$HOME\scripts\dl.ps1" `
+            -ErrorAction Stop
+        . "$HOME\scripts\dl.ps1"
+        Write-Host "yt-dlp and dl script updated."
+        return
+    }
+
     # Short aliases
     switch ($Format) {
         "v" { $Format = "360p" }

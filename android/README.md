@@ -155,15 +155,15 @@ Now `dl` will be available whenever you open Termux.
 
 ## Update
 
-To download the latest version of the script:
+Update `yt-dlp` and download the latest version of the script:
 
 ```bash
-curl -L https://raw.githubusercontent.com/sujanroydev/scripts/main/android/termux/dl.sh -o ~/scripts/dl.sh
-
-source ~/scripts/dl.sh
+dl -U
 ```
 
-Update `yt-dlp` separately:
+The script reloads itself after updating.
+
+To update `yt-dlp` separately:
 
 ```bash
 pip install -U yt-dlp

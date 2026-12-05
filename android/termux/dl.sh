@@ -1,4 +1,12 @@
 dl() {
+    if [ "$1" = "-U" ]; then
+        yt-dlp -U || return $?
+        curl -fL https://raw.githubusercontent.com/sujanroydev/scripts/main/android/termux/dl.sh -o "$HOME/scripts/dl.sh" || return $?
+        source "$HOME/scripts/dl.sh" || return $?
+        echo "yt-dlp and dl script updated."
+        return 0
+    fi
+
     local format="$1"
     local url="$2"
     local dir="$3"
