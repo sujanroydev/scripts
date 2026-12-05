@@ -9,7 +9,7 @@ Windows scripts and utilities for **PowerShell**.
 ### Features
 
 - YouTube URLs and search queries
-- Video downloads from 240p to 1440p
+- Video downloads from 240p to 8640p
 - Best-quality video with `_p`
 - MP3 audio from 64k to 256k
 - Best-quality audio with `_k`
@@ -88,7 +88,7 @@ The `dl` command is now ready to use.
 ## Usage
 
 ```powershell
-dl <format> <URL or search>
+dl <format> <URL or search> <custom folder>
 ```
 
 ### Video
@@ -99,6 +99,8 @@ dl _p "https://youtube.com/watch?v=..."
 dl 360p "https://youtube.com/watch?v=..."
 dl 720p "lofi music"
 dl 1080p "https://youtube.com/watch?v=..."
+dl 2k "https://youtube.com/watch?v=..."
+dl 4k "https://youtube.com/watch?v=..." Movies
 ```
 
 | Format  | Description            |
@@ -111,6 +113,10 @@ dl 1080p "https://youtube.com/watch?v=..."
 | `720p`  | Up to 720p             |
 | `1080p` | Up to 1080p            |
 | `1440p` | Up to 1440p            |
+| `2k`    | 1440p                  |
+| `4k`    | 2160p                  |
+| `8k`    | 4320p                  |
+| `16k`   | 8640p                  |
 
 ### Audio
 

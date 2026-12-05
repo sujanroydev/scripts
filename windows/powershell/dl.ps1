@@ -1,25 +1,36 @@
 function dl {
     param(
-        [Parameter(Mandatory = $true, Position = 0)]
+        [Parameter(Position = 0)]
         [string]$Format,
 
-        [Parameter(Mandatory = $true, Position = 1)]
-        [string]$Url
+        [Parameter(Position = 1)]
+        [string]$Url,
+
+        [Parameter(Position = 2)]
+        [string]$Dir = "Downloads"
     )
 
     # Short aliases
     switch ($Format) {
         "v" { $Format = "360p" }
+        "2k" { $Format = "1440p" }
+        "4k" { $Format = "2160p" }
+        "8k" { $Format = "4320p" }
+        "16k" { $Format = "8640p" }
         "a" { $Format = "128k" }
     }
 
     # Validate input
     if ([string]::IsNullOrWhiteSpace($Format) -or [string]::IsNullOrWhiteSpace($Url)) {
-        Write-Host "Usage: dl [format] [URL or search]"
+        Write-Host "Usage: dl [format] [URL or search] [custom folder]"
         Write-Host ""
-        Write-Host "Video: v _p 240p 360p 480p 720p 1080p 1440p"
+        Write-Host "Video: v _p 240p 360p 480p 720p 1080p 2k 4k 8k 16k"
         Write-Host "Audio: a _k 64k 128k 256k"
         return
+    }
+
+    if ([string]::IsNullOrWhiteSpace($Dir)) {
+        $Dir = "Downloads"
     }
 
     # Track whether the input was a direct URL
@@ -32,15 +43,15 @@ function dl {
 
     switch -Regex ($Format) {
 
-        '^(_p|240p|360p|480p|720p|1080p|1440p)$' {
+        '^(_p|240p|360p|480p|720p|1080p|1440p|2160p|4320p|8640p)$' {
             $outputDir = "D:\Videos"
             New-Item -ItemType Directory -Force -Path $outputDir | Out-Null
 
             if ($IsUrl) {
-                $outputPath = "$outputDir\%(playlist_title|Downloads)s\%(playlist_index&{} - |)s%(title)s.%(ext)s"
+                $outputPath = "$outputDir\%(playlist_title|$Dir)s\%(playlist_index&{} - |)s%(title)s.%(ext)s"
             }
             else {
-                $outputPath = "$outputDir\Downloads\%(title)s.%(ext)s"
+                $outputPath = "$outputDir\$Dir\%(title)s.%(ext)s"
             }
 
             # Best available video quality
@@ -71,10 +82,10 @@ function dl {
             New-Item -ItemType Directory -Force -Path $outputDir | Out-Null
 
             if ($IsUrl) {
-                $outputPath = "$outputDir\%(playlist_title|Songs)s\%(playlist_index&{} - |)s%(title)s.%(ext)s"
+                $outputPath = "$outputDir\%(playlist_title|$Dir)s\%(playlist_index&{} - |)s%(title)s.%(ext)s"
             }
             else {
-                $outputPath = "$outputDir\Songs\%(title)s.%(ext)s"
+                $outputPath = "$outputDir\$Dir\%(title)s.%(ext)s"
             }
 
             # Best MP3 quality
@@ -105,7 +116,7 @@ function dl {
         default {
             Write-Host "Invalid format: $Format"
             Write-Host ""
-            Write-Host "Video: v _p 240p 360p 480p 720p 1080p 1440p"
+            Write-Host "Video: v _p 240p 360p 480p 720p 1080p 2k 4k 8k 16k"
             Write-Host "Audio: a _k 64k 128k 256k"
             return 1
         }
