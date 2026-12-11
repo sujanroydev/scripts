@@ -1,6 +1,6 @@
 dl() {
     if [ "$1" = "-U" ]; then
-        if ! yt-dlp -U; then
+        if ! pip install -U "yt-dlp[default]"; then
             echo "Warning: yt-dlp update failed. Continuing with dl script update."
         fi
         curl -fL https://raw.githubusercontent.com/sujanroydev/scripts/main/android/termux/dl.sh -o "$HOME/scripts/dl.sh" || return $?

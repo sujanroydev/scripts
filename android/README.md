@@ -18,31 +18,23 @@ Android scripts and utilities for **Termux**.
 
 ## Setup
 
-### 1. Install Termux
+termux-setup-storage # Allow termux to download files into your phone's storage
+pkg update && pkg upgrade # Update all packages
+pkg install python python-pip # Install Python and pip
+pip install -U "yt-dlp[default]" # Install yt-dlp with default dependencies
+pkg install ffmpeg # OPTIONAL: Install ffmpeg
+
+### 1. Install Termux and Install required packages
 
 Install Termux from **F-Droid** or the official GitHub releases.
 
 Then open Termux and run:
 
 ```bash
-pkg update -y
-pkg install -y python ffmpeg curl
-```
-
-### 2. Allow Storage Access
-
-Run:
-
-```bash
 termux-setup-storage
-```
-
-Tap **Allow** when Android asks for permission.
-
-### 3. Install yt-dlp
-
-```bash
-pip install -U yt-dlp
+pkg update -y && pkg upgrade -y
+pkg install -y python python-pip ffmpeg curl
+pip install -U "yt-dlp[default]"
 ```
 
 ### 4. Download the Script
@@ -52,16 +44,9 @@ You don't need Git.
 ```bash
 mkdir -p ~/scripts
 curl -L https://raw.githubusercontent.com/sujanroydev/scripts/main/android/termux/dl.sh -o ~/scripts/dl.sh
-```
-
-### 5. Load the Script
-
-```bash
 echo 'source ~/scripts/dl.sh' >> ~/.bashrc
 source ~/.bashrc
 ```
-
-The `dl` command is now ready to use.
 
 ## Usage
 
@@ -124,34 +109,16 @@ The first YouTube search result is downloaded.
 Videos are saved to:
 
 ```text
-/storage/emulated/0/Videos/
+/storage/emulated/0/Videos/Downloads
 ```
 
 Audio is saved to:
 
 ```text
-/storage/emulated/0/Music/
+/storage/emulated/0/Music/Downloads
 ```
 
 Playlists are automatically organized into folders using their playlist name.
-
-## Make `dl` Permanent
-
-By default, `dl` is available only for the current Termux session.
-
-To load it automatically every time Termux starts:
-
-```bash
-echo 'source ~/scripts/dl.sh' >> ~/.bashrc
-```
-
-Reload the shell:
-
-```bash
-source ~/.bashrc
-```
-
-Now `dl` will be available whenever you open Termux.
 
 ## Update
 
@@ -166,7 +133,7 @@ The script reloads itself after updating.
 To update `yt-dlp` separately:
 
 ```bash
-pip install -U yt-dlp
+pip install -U "yt-dlp[default]"
 ```
 
 ## Quick Setup
@@ -174,13 +141,14 @@ pip install -U yt-dlp
 If you already have Termux installed, you can set everything up with:
 
 ```bash
-pkg update -y
-pkg install -y python ffmpeg curl
 termux-setup-storage
-pip install -U yt-dlp
+pkg update -y && pkg upgrade -y
+pkg install -y python python-pip ffmpeg curl
+pip install -U "yt-dlp[default]"
 mkdir -p ~/scripts
 curl -L https://raw.githubusercontent.com/sujanroydev/scripts/main/android/termux/dl.sh -o ~/scripts/dl.sh
-source ~/scripts/dl.sh
+echo 'source ~/scripts/dl.sh' >> ~/.bashrc
+source ~/.bashrc
 ```
 
 Then:
